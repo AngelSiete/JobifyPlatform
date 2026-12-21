@@ -1,12 +1,12 @@
 import { AreaChart, Layers, AppWindow } from "lucide-react"
 
-type NavLink = {
+export type NavLink = {
   href: string;
   label:string;
   icon: React.ReactNode
 }
 
-const links:NavLink[] = [
+ const links:NavLink[] = [
   {
     href: '/add-job',
     label: 'add job',
@@ -23,8 +23,5 @@ const links:NavLink[] = [
     icon: <AreaChart />
   }
 ]
-export default function links() {
-  return (
-    <div>links</div>
-  )
-}
+
+export default links;
