@@ -27,8 +27,26 @@ export default function CreateJobForm() {
       mode: JobMode.FullTime,
     },
   });
+  const queryClient = useQueryClient()
+  const {toast} = useToast()
+  const router = useRouter()
+  const {mutate, isPending} = useMutation({
+    mutationFn:(values:CreateAndEditJobType)=> createJobAction(values),
+    onSuccess: (data)=>{
+      if (!data){
+        toast({description: 'there was an error'})
+        return
+      }
+      toast({description: 'Job created'});
+      queryClient.invalidateQueries({queryKey: ['jobs']})
+      queryClient.invalidateQueries({queryKey: ['stats']})
+      queryClient.invalidateQueries({queryKey: ['charts']})
+      //- form.reset()
+      router.push('/jobs')
+    }
+  })
   async function onSubmit(values: CreateAndEditJobType) {
-    await createJobAction(values);
+    mutate(values)
   }
   return (
     <Form {...form}>
@@ -54,8 +72,8 @@ export default function CreateJobForm() {
               labelText="Job Mode"
               items={Object.values(JobMode)}
             />
-            <Button type="submit" className="self-end capitalize">
-              Create Job
+            <Button type="submit" className="self-end capitalize" disabled={isPending}>
+              {isPending ? 'Loading': 'Create job'}
             </Button>
           </div>
         </h2>
