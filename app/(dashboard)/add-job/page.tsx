@@ -1,4 +1,4 @@
-import CreateJobForm from "@/components/createJobForm";
+import CreateJobForm from "@/components/CreateJobForm";
 
 export default function AddJobPage() {
   return (

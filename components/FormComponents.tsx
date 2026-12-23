@@ -17,7 +17,6 @@ import { Input } from './ui/input';
 type CustomFormFieldProps = {
     name:string;
     control:Control<any>;
-
 }
 type CustomFormSelectProps = {
     name: string;
