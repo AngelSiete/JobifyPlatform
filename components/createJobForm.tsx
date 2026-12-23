@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
 
 import { CustomFormField, CustomFormSelect } from './FormComponents';
+import { createJobAction } from '@/utils/actions';
 
 export default function CreateJobForm() {
   const form = useForm<CreateAndEditJobType>({
@@ -26,8 +27,8 @@ export default function CreateJobForm() {
       mode: JobMode.FullTime
     }
   })
-  function onSubmit(values: CreateAndEditJobType){
-    console.log(values)
+  async function onSubmit(values: CreateAndEditJobType){
+    await createJobAction(values)
   }
   return (
     <Form {...form}>
@@ -39,7 +40,7 @@ export default function CreateJobForm() {
             <CustomFormField name="company" control={form.control}/>
             <CustomFormField name="location" control={form.control}/>
             <CustomFormSelect name='status' control={form.control} labelText='Job Status' items={Object.values(JobStatus)}/>
-            <CustomFormSelect name='status' control={form.control} labelText='Job Mode' items={Object.values(JobMode)}/>
+            <CustomFormSelect name='mode' control={form.control} labelText='Job Mode' items={Object.values(JobMode)}/>
             <Button type='submit' className='self-end capitalize'>Create Job</Button>
           </div>
         </h2>
